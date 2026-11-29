@@ -748,6 +748,28 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <section style={{
+        width: "100%",
+        padding: "30px 40px",
+        boxSizing: "border-box",
+      }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+          <p style={{
+            textAlign: "center",
+            fontSize: "28px",
+            fontWeight: "600",
+            color: "#fff",
+            margin: "0 0 40px 0"
+          }}>
+            Everything shares the same structure
+          </p>
+          <img src='/structure_diagram.png'></img>
+          <p style={{ fontSize: "18px", color: "#a3a3a3", maxWidth: "600px", margin: "0 auto 40px", lineHeight: "1.6" }}>
+            Whenever you load in any task view, the app pulls your task data and uses its individual properties to render the task view.
+          </p>
+        </div>
+      </section>
+
       <section data-nosnippet style={{ 
         padding: "30px 20px", 
         backgroundColor: "#0B0F1A",
