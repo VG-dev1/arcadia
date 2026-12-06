@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { auth, db } from '@/lib/firebase';
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, sendPasswordResetEmail } from 'firebase/auth';
 import { setDoc, doc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/lib/AuthContext';
 
 export default function AuthPage() {
   const [email, setEmail] = useState('');
@@ -15,6 +16,13 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const router = useRouter();
+  const { user, loading: authLoading } = useAuth();
+
+  useEffect(() => {
+    if (!authLoading && user) {
+      router.replace('/dashboard');
+    }
+  }, [user, authLoading, router]);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,7 +45,7 @@ export default function AuthPage() {
       if (isLogin) {
         await signInWithEmailAndPassword(auth, email, password);
 
-        router.push('/dashboard');
+        router.replace('/dashboard');
       } else {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const userId = userCredential.user.uid;
@@ -49,7 +57,7 @@ export default function AuthPage() {
           createdAt: new Date(),
         });
 
-        router.push('/onboarding/1');
+        router.replace('/onboarding/1');
       }
     } catch (err: any) {
       let errorMessage = err.message;
@@ -92,7 +100,7 @@ export default function AuthPage() {
         });
       }
 
-      router.push('/dashboard');
+      router.replace('/dashboard');
     } catch (err: any) {
       if (err.code !== 'auth/popup-closed-by-user') {
         setError(err.message);

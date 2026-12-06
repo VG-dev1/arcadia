@@ -25,9 +25,15 @@ export const UserProfile: React.FC = () => {
 
   const handleLogout = async () => {
     try {
+      if (typeof window !== 'undefined') {
+        sessionStorage.setItem('arcadia:logout', '1');
+      }
       await signOut(auth);
-      router.push('/auth');
+      router.replace('/');
     } catch (error) {
+      if (typeof window !== 'undefined') {
+        sessionStorage.removeItem('arcadia:logout');
+      }
       alert('Error logging out: ' + (error as any).message);
     }
   };

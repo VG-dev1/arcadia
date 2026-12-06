@@ -9,7 +9,12 @@ export const ProtectedRoute: React.FC<{ children: ReactNode }> = ({ children }) 
 
   useEffect(() => {
     if (!loading && !user) {
-      router.push('/auth');
+      if (typeof window !== 'undefined' && sessionStorage.getItem('arcadia:logout') === '1') {
+        sessionStorage.removeItem('arcadia:logout');
+        router.replace('/');
+      } else {
+        router.replace('/auth');
+      }
     }
   }, [user, loading, router]);
 
