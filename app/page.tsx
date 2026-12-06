@@ -5,12 +5,12 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/AuthContext';
 
 const DEMO_TASKS = [
-  { id: "3bf9cb22-6859-4191-bb36-17a972fa6136", name: "Sleep", start: 0, end: 450, color: "#1e3a5f" },
-  { id: "6d481fc0-c92a-4e0a-a4e0-f1b0b96eb8cc", name: "Morning routine", start: 480, end: 540, color: "#ffd166" },
-  { id: "60578711-ed25-452d-a77a-312ec731b366", name: "Work", start: 540, end: 780, color: "#3b82f6" },
-  { id: "8065a176-93ed-4d1e-9689-26d1060537eb", name: "Lunch", start: 780, end: 870, color: "#22c55e" },
-  { id: "29ee453c-d14a-4f3e-adbb-b9c80a3655b2", name: "Creative projects", start: 870, end: 1080, color: "#a78bfa" },
-  { id: "d7231c79-68c7-4c0f-905a-a1b122b9f809", name: "Entertainment", start: 1080, end: 1320, color: "#f472b6" }
+  { id: "3bf9cb22-6859-4191-bb36-17a972fa6136", name: "Sleep", start: 0, end: 450, color: "#1e3a5f", status: "completed" },
+  { id: "6d481fc0-c92a-4e0a-a4e0-f1b0b96eb8cc", name: "Morning routine", start: 480, end: 540, color: "#ffd166", status: "completed" },
+  { id: "60578711-ed25-452d-a77a-312ec731b366", name: "Work", start: 540, end: 780, color: "#3b82f6", status: "in-progress" },
+  { id: "8065a176-93ed-4d1e-9689-26d1060537eb", name: "Lunch", start: 780, end: 870, color: "#22c55e", status: "to-do" },
+  { id: "29ee453c-d14a-4f3e-adbb-b9c80a3655b2", name: "Creative projects", start: 870, end: 1080, color: "#a78bfa", status: "to-do" },
+  { id: "d7231c79-68c7-4c0f-905a-a1b122b9f809", name: "Entertainment", start: 1080, end: 1320, color: "#f472b6", status: "to-do" }
 ];
 
 const minutesToTime = (mins: number): string => {
@@ -37,24 +37,6 @@ export default function LandingPage() {
     return () => clearInterval(interval);
   }, []);
 
-  const TOTAL_DEMOS = 4;
-  const [activeDemo, setActiveDemo] = useState(0);
-  const [demoPaused, setDemoPaused] = useState(false);
-  const [demoTick, setDemoTick] = useState(0);
-
-  useEffect(() => {
-    if (demoPaused) return;
-    const interval = setInterval(() => {
-      setActiveDemo((prev) => (prev + 1) % TOTAL_DEMOS);
-      setDemoTick((t) => t + 1);
-    }, 2000);
-    return () => clearInterval(interval);
-  }, [demoPaused, demoTick]);
-
-  const goToDemo = (index: number) => {
-    setActiveDemo(((index % TOTAL_DEMOS) + TOTAL_DEMOS) % TOTAL_DEMOS);
-    setDemoTick((t) => t + 1);
-  };
 
   useEffect(() => {
     if (!loading && user) {
@@ -106,19 +88,30 @@ export default function LandingPage() {
         }
 
         .demo-grid {
-          display: flex;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr));
           width: 100%;
-          transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+          max-width: 1080px;
+          margin: 0 auto;
           gap: 12px;
+        }
+
+        .demo-card-desc {
+          font-size: 14px;
+          color: #a3a3a3;
+          margin: 0 0 12px 0;
+          flex-shrink: 0;
+          line-height: 1.5;
+          width: 100%;
+          overflow-wrap: anywhere;
+          word-break: break-word;
         }
 
         .demo-card {
           display: flex;
+          width: 100%;
+          min-width: 0;
           flex-direction: column;
-          flex: 0 0 100%;
-          max-width: 720px;
-          margin-left: auto;
-          margin-right: auto;
           border: 1px solid #1e2638;
           border-radius: 20px;
           padding: 12px;
@@ -141,70 +134,8 @@ export default function LandingPage() {
           flex-direction: column;
           justify-content: center;
           width: 100%;
+          min-width: 0;
           overflow: hidden;
-        }
-
-        .demo-learn-more {
-          background: none;
-          border: 1px solid #fff;
-          color: #fff;
-          font-size: 16px;
-          font-weight: 600;
-          padding: 9px 15px;
-          border-radius: 6px;
-          cursor: pointer;
-          align-self: flex-start;
-          flex-shrink: 0;
-          margin-bottom: 18px;
-        }
-
-        .carousel-arrow {
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          z-index: 5;
-          width: 44px;
-          height: 44px;
-          border-radius: 50%;
-          border: 1px solid #2a3148;
-          background: rgba(17, 20, 32, 0.9);
-          color: #ffffff;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .carousel-arrow.prev {
-          left: 12px;
-        }
-
-        .carousel-arrow.next {
-          right: 12px;
-        }
-
-        .carousel-dots {
-          display: flex;
-          justify-content: center;
-          gap: 8px;
-          margin-top: 28px;
-        }
-
-        .carousel-dot {
-          width: 8px;
-          height: 8px;
-          padding: 0;
-          border: none;
-          border-radius: 50%;
-          background: #2a3148;
-          cursor: pointer;
-          transition: background 0.2s ease, transform 0.2s ease;
-        }
-
-        .carousel-dot.active {
-          background: #80ef08;
-          transform: scale(1.3);
         }
 
         @media (max-width: 768px) {
@@ -215,11 +146,6 @@ export default function LandingPage() {
 
           .hero-right-wrapper {
             max-width: 290px;
-          }
-
-          .carousel-arrow {
-            width: 36px;
-            height: 36px;
           }
         }
       `}</style>
@@ -252,74 +178,31 @@ export default function LandingPage() {
             >
               Try Arcadia for free
             </button>
-            <button
-              onClick={() => router.push('/features')}
-              style={{
-                backgroundColor: "none", color: "white", border: "1px solid #fff",
-                padding: "9px 15px", borderRadius: "6px", fontSize: "16px",
-                fontWeight: "600", cursor: "pointer"
-              }}
-            >
-              Explore features
-            </button>
           </div>
         </div>
       </section>
 
-      <section>
-        <div style={{ textAlign: "center", marginBottom: "30px" }}>
-          <p style={{ fontSize: "28px", fontWeight: "600", color: "#fff", margin: 0 }}>
-            You don't lack time; you lack a visual version of it
+      <section style={{
+        width: "100%",
+        padding: "30px 40px",
+        boxSizing: "border-box",
+      }}>
+        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
+          <p style={{
+            textAlign: "center",
+            fontSize: "28px",
+            fontWeight: "600",
+            color: "#fff",
+            margin: "0 0 40px 0"
+          }}>
+            Everything shares the same structure
           </p>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px", padding: "30px" }}>
-            <div style={{ border: "1px solid #1e2638", borderRadius: "12px", padding: "14px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "28px", height: "28px", border: "1px solid #1e2638", borderRadius: "50%" }}>
-                  <span>✕</span>
-                </div>
-                <p style={{ fontSize: "16px", margin: 0 }}>Flat todo lists</p>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "10px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "28px", height: "28px", border: "1px solid #1e2638", borderRadius: "50%" }}>
-                  <span>✓</span>
-                </div>
-                <p style={{ fontSize: "16px", margin: 0 }}>Time visualisation</p>
-              </div>
-            </div>
-
-            <div style={{ border: "1px solid #1e2638", borderRadius: "12px", padding: "14px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "28px", height: "28px", border: "1px solid #1e2638", borderRadius: "50%" }}>
-                  <span>✕</span>
-                </div>
-                <p style={{ fontSize: "16px", margin: 0 }}>Multiple task-based apps</p>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "10px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "28px", height: "28px", border: "1px solid #1e2638", borderRadius: "50%" }}>
-                  <span>✓</span>
-                </div>
-                <p style={{ fontSize: "16px", margin: 0 }}>Only one</p>
-              </div>
-            </div>
-
-            <div style={{ border: "1px solid #1e2638", borderRadius: "12px", padding: "14px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "28px", height: "28px", border: "1px solid #1e2638", borderRadius: "50%" }}>
-                  <span>✕</span>
-                </div>
-                <p style={{ fontSize: "16px", margin: 0 }}>Overwhelming design</p>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "10px" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "28px", height: "28px", border: "1px solid #1e2638", borderRadius: "50%" }}>
-                  <span>✓</span>
-                </div>
-                <p style={{ fontSize: "16px", margin: 0 }}>Calm and minimalistic design</p>
-              </div>
-            </div>
+          <div style = {{ border: "1px solid #1e2638", padding: "24px", borderRadius: "12px" }}>
+            <img src='/structure_diagram.png'></img>
           </div>
+          <p style={{ fontSize: "18px", color: "#a3a3a3", maxWidth: "600px", margin: "0 auto 40px", lineHeight: "1.6" }}>
+            Whenever you load in any task view, the app pulls your task data and uses its individual properties to render the task view.
+          </p>
         </div>
       </section>
 
@@ -336,14 +219,9 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div
-            className="demo-carousel"
-            onMouseEnter={() => setDemoPaused(true)}
-            onMouseLeave={() => setDemoPaused(false)}
-          >
-            <div className="demo-grid" style={{ transform: `translateX(-${activeDemo * 100}%)` }}>
+          <div className="demo-grid">
             <div className="demo-card">
-              <button className="demo-learn-more" onClick={() => router.push('/features/views#clock-view')}>Learn more</button>
+              <p className="demo-card-desc">By the authors; easily see what takes most of your time in one day, on a clock face</p>
               <h3 className="demo-card-title">Clock</h3>
               <div className="demo-content-body">
                 <div className="hero-right" style={{ display: "flex", justifyContent: "center", position: "relative", width: "100%" }}>
@@ -451,7 +329,7 @@ export default function LandingPage() {
             </div>
 
             <div className="demo-card">
-              <button className="demo-learn-more" onClick={() => router.push('/features/views#todo-view')}>Learn more</button>
+              <p className="demo-card-desc">The classic list we all know</p>
               <h3 className="demo-card-title">Classic todo</h3>
               <div className="demo-content-body" style={{ gap: "12px", justifyContent: "flex-start", overflowY: "auto" }}>
                 {DEMO_TASKS.map((task) => (
@@ -483,7 +361,7 @@ export default function LandingPage() {
             </div>
 
             <div className="demo-card">
-              <button className="demo-learn-more" onClick={() => router.push('/features/views#calendar-view')}>Learn more</button>
+              <p className="demo-card-desc">Versatile, comes either as a weekly time-blocking calendar, or a monthly/yearly heatmap</p>
               <h3 className="demo-card-title">Calendar</h3>
               <div className="demo-content-body" style={{ overflowX: "auto", overflowY: "auto", justifyContent: "flex-start" }}>
                 <div
@@ -635,7 +513,9 @@ export default function LandingPage() {
             </div>
 
             <div className="demo-card">
+              <p className="demo-card-desc">Simple, includes a timer based on how much you have left until a task's end time</p>
               <h3 className="demo-card-title">One task & pomodoro</h3>
+              <div className="demo-content-body" style={{ justifyContent: "center" }}>
               {(() => {
                 const DURATION_SECONDS = 60 * 60; // 60 minutes
                 const TASK = { name: "Work", color: "#38bdf8" };
@@ -666,17 +546,17 @@ export default function LandingPage() {
                 return (
                   <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
                     <h1 style={{ 
-                      fontSize: "48px", 
+                      fontSize: "40px", 
                       fontFamily: "var(--font-geist-sans), sans-serif", 
                       letterSpacing: "2.5px", 
                       textTransform: "uppercase", 
-                      margin: "0 0 40px 0", 
+                      margin: "0 0 16px 0", 
                       color: "#ffffff" 
                     }}>
                       {TASK.name}
                     </h1>
 
-                    <div style={{ position: "relative", width: "min(320px, 100%)", aspectRatio: "1 / 1", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div style={{ position: "relative", width: "min(340px, 100%)", aspectRatio: "1 / 1", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <svg style={{ transform: "rotate(-90deg)", width: "100%", height: "100%" }}>
                         <circle
                           cx="160"
@@ -711,62 +591,63 @@ export default function LandingPage() {
                   </div>
                 );
               })()}
+              </div>
+            </div>
+
+            <div className="demo-card">
+              <p className="demo-card-desc">Emphasizes a task's status, it's always in the core 3 status labels</p>
+              <h3 className="demo-card-title">Kanban</h3>
+              <div className="demo-content-body" style={{ justifyContent: "flex-start", overflowY: "auto" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", width: "100%" }}>
+                  {[
+                    { label: "To-do", status: "to-do" },
+                    { label: "In Progress", status: "in-progress" },
+                    { label: "Completed", status: "completed" },
+                  ].map((col) => (
+                    <div key={col.status} style={{ border: "1px solid #1e2638", borderRadius: "8px", padding: "8px", minHeight: "200px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                      <div style={{ fontSize: "12px", fontWeight: 600, borderBottom: "1px solid #333", paddingBottom: "4px" }}>{col.label}</div>
+                      {DEMO_TASKS.filter((t) => {
+                        const s = t.status || "to-do";
+                        if (col.status === "completed") return s === "completed" || s === "completed-late";
+                        if (col.status === "to-do") return s === "to-do";
+                        return s === col.status;
+                      }).map((task) => (
+                        <div key={task.id} style={{ padding: "6px 8px", borderLeft: `3px solid ${task.color}`, borderRadius: "4px", background: "#1a1a1a", fontSize: "11px" }}>
+                          <span style={{ display: "block", fontWeight: 600 }}>{task.name}</span>
+                          <span style={{ opacity: 0.7 }}>{Math.round(((task.end - task.start) / 60) * 10) / 10}h</span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="demo-card">
+              <p className="demo-card-desc">For power users, allows for direct customization by clicking into individual cells</p>
+              <h3 className="demo-card-title">Sheets</h3>
+              <div className="demo-content-body" style={{ justifyContent: "flex-start", overflowY: "auto", overflowX: "auto" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "minmax(120px, 1.8fr) minmax(90px, 0.8fr) minmax(90px, 0.8fr) minmax(120px, 1fr)", border: "1px solid #1e2638", borderRadius: "8px", overflow: "hidden", fontSize: "12px", minWidth: "420px" }}>
+                  {(['Name', 'Start time', 'End time', 'Colour'] as const).map((label) => (
+                    <div key={label} style={{ padding: "8px 10px", fontWeight: 600, borderRight: "1px solid #1e2638", borderBottom: "1px solid #1e2638", background: "#0B0E1A" }}>{label}</div>
+                  ))}
+                  {DEMO_TASKS.map((task) => (
+                    <React.Fragment key={task.id}>
+                      <div style={{ padding: "8px 10px", borderRight: "1px solid #1e2638", borderBottom: "1px solid #1e2638" }}>
+                        {task.status.includes('completed') ? <span style={{ textDecoration: "line-through", opacity: 0.7 }}>{task.name}</span> : task.name}
+                      </div>
+                      <div style={{ padding: "8px 10px", borderRight: "1px solid #1e2638", borderBottom: "1px solid #1e2638" }}>{String(Math.floor(task.start / 60)).padStart(2, '0')}:{String(task.start % 60).padStart(2, '0')}</div>
+                      <div style={{ padding: "8px 10px", borderRight: "1px solid #1e2638", borderBottom: "1px solid #1e2638" }}>{String(Math.floor(task.end / 60)).padStart(2, '0')}:{String(task.end % 60).padStart(2, '0')}</div>
+                      <div style={{ padding: "8px 10px", borderRight: "1px solid #1e2638", borderBottom: "1px solid #1e2638", display: "flex", alignItems: "center", gap: "6px" }}>
+                        <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: task.color, border: "1px solid #555" }} />
+                        <span style={{ fontSize: 11, opacity: 0.85 }}>{task.color}</span>
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
-
-          <button
-            className="carousel-arrow prev"
-            onClick={() => goToDemo(activeDemo - 1)}
-            aria-label="Previous demo"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-
-          <button
-            className="carousel-arrow next"
-            onClick={() => goToDemo(activeDemo + 1)}
-            aria-label="Next demo"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-
-          <div className="carousel-dots">
-            {Array.from({ length: TOTAL_DEMOS }).map((_, i) => (
-              <button
-                key={i}
-                className={`carousel-dot${i === activeDemo ? " active" : ""}`}
-                onClick={() => goToDemo(i)}
-                aria-label={`Go to demo ${i + 1}`}
-              />
-            ))}
-          </div>
-          </div>
-        </div>
-      </section>
-
-      <section style={{
-        width: "100%",
-        padding: "30px 40px",
-        boxSizing: "border-box",
-      }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <p style={{
-            textAlign: "center",
-            fontSize: "28px",
-            fontWeight: "600",
-            color: "#fff",
-            margin: "0 0 40px 0"
-          }}>
-            Everything shares the same structure
-          </p>
-          <img src='/structure_diagram.png'></img>
-          <p style={{ fontSize: "18px", color: "#a3a3a3", maxWidth: "600px", margin: "0 auto 40px", lineHeight: "1.6" }}>
-            Whenever you load in any task view, the app pulls your task data and uses its individual properties to render the task view.
-          </p>
         </div>
       </section>
 
