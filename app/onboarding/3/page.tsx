@@ -1,13 +1,13 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/AuthContext';
 import { TaskForm, dateKey } from '@/lib/task-components';
 import { useRouter } from 'next/navigation';
 
 export default function onboardingScreen3() {
   const router = useRouter();
-  const { addTask } = useAuth();
+  const { addTask, user, loading } = useAuth();
   const [showAddTask, setShowAddTask] = useState(false);
   const [taskAdded, setTaskAdded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -28,6 +28,12 @@ export default function onboardingScreen3() {
     }
     setIsSaving(false);
   };
+
+  useEffect(() => {
+      if (!loading && !user) {
+          router.replace('/auth');
+      }
+  }, [user, loading, router]);
 
   return (
     <div>

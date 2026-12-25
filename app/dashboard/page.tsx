@@ -544,10 +544,6 @@ const ClockAppContent: React.FC = () => {
                 <g
                   key={task.id}
                   style={{ cursor: "pointer" }}
-                  onContextMenu={(event) => {
-                    event.preventDefault();
-                    setStatusContext({ task, top: event.clientY, left: event.clientX });
-                  }}
                 >
                   <circle
                     cx={center} cy={center} r={radius}

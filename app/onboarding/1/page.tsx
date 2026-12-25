@@ -2,9 +2,18 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/lib/AuthContext';
 
 export default function onboardingScreen1() {
   const router = useRouter();
+  const { user, loading } = useAuth();
+
+  useEffect(() => {
+      if (!loading && !user) {
+          router.replace('/auth');
+      }
+  }, [user, loading, router]);
+  
   return (
     <div>
       <h1 style={{ fontSize: "clamp(32px, 5.5vw, 76px)", textAlign: "center", fontWeight: "600", lineHeight: "1.1", margin: "24px 0 24px 0" }}>

@@ -368,7 +368,7 @@ export const ManageCategoriesModal: React.FC<ManageCategoriesModalProps> = ({ on
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "28px" }}>
-            <h2 style={{ margin: 0, fontSize: "18px", fontWeight: "600", letterSpacing: "0.5px" }}>
+            <h2 style={{ margin: 0, fontSize: "18px", fontWeight: "600"}}>
               Manage Categories
             </h2>
             <button
@@ -377,7 +377,6 @@ export const ManageCategoriesModal: React.FC<ManageCategoriesModalProps> = ({ on
                 background: "none", border: "1px solid #fff", color: "#fff",
                 padding: "8px 16px", borderRadius: "6px", cursor: "pointer",
                 fontSize: "12px", fontFamily: "var(--font-geist-sans), sans-serif",
-                letterSpacing: "1px",
               }}
             >
               + Add Category
@@ -476,8 +475,8 @@ export const ManageCategoriesModal: React.FC<ManageCategoriesModalProps> = ({ on
                       <p style={{ margin: "0 0 6px 0", fontSize: "14px", fontWeight: "600", paddingRight: "24px", wordBreak: "break-word" }}>
                         {cat.name}
                       </p>
-                      <p style={{ margin: 0, fontSize: "11px", color: "#fff", letterSpacing: "1px", opacity: 0.5 }}>
-                        {count} {count === 1 ? "TASK" : "TASKS"}
+                      <p style={{ margin: 0, fontSize: "11px", color: "#fff", opacity: 0.5 }}>
+                        {count} {count === 1 ? "task" : "tasks"}
                       </p>
                     </div>
                   );
@@ -874,7 +873,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({
               }}
               style={{
                 background: "#80ef08", border: "none",
-                color: "white", padding: "10px 22px",
+                color: '#000', padding: "10px 22px",
                 borderRadius: "6px", cursor: "pointer",
                 fontSize: "13px", fontWeight: "600",
                 fontFamily: "var(--font-geist-sans), sans-serif",

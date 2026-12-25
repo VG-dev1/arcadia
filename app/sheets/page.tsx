@@ -517,6 +517,7 @@ export function SheetsPageContent() {
                 background: '#0B0E1A',
                 borderRight: '1px solid #ddd',
                 borderBottom: '1px solid #ddd',
+                opacity: "80%",
               }}
             >
               {label}
@@ -549,6 +550,7 @@ export function SheetsPageContent() {
                   padding: '8px 12px',
                   borderRight: '1px solid #ddd',
                   borderBottom: '1px solid #ddd',
+                  opacity: "80%",
                   display: 'flex',
                   alignItems: 'center',
                 }}

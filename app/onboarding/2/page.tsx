@@ -8,12 +8,12 @@ import { doc, updateDoc, deleteDoc, collection, getDocs, deleteDoc as deleteFire
 
 export default function onboardingScreen2() {
   const router = useRouter();
-  const { user, userProfile } = useAuth();
+  const { user, userProfile, loading } = useAuth();
 
   const [selectedViews, setSelectedViews] = useState<string[]>([]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
-  const views = ["Clock", "Todo", "Insights", "Calendar", "Kanban"];
+  const views = ["Clock", "Todo", "Insights", "Calendar", "Kanban", "Sheets"];
   const toggleView = (view : string) => {
     setSelectedViews((current) =>
       current.includes(view)
@@ -22,13 +22,19 @@ export default function onboardingScreen2() {
     );
   };
 
+  useEffect(() => {
+      if (!loading && !user) {
+          router.replace('/auth');
+      }
+  }, [user, loading, router]);
+
   console.log(selectedViews);
 
   const NAV_ITEMS = [
     {
       label: "Dashboard",
       id: "Clock",
-      description: "Clock arc view; perfect for anyone struggling with time blindness.",
+      description: "By the authors; easily see what takes most of your time in one day, on a clock face",
       path: "/dashboard",
       icon: (
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -44,7 +50,7 @@ export default function onboardingScreen2() {
     {
       label: "Insights",
       id: "Insights",
-      description: "Monitor your monthly progress.",
+      description: "Monitor your monthly progress",
       path: "/insights",
       icon: (
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -62,7 +68,7 @@ export default function onboardingScreen2() {
     {
       label: "Todo List",
       id: "Todo",
-      description: "We at Arcadia don't like todo lists, but we still offer them.",
+      description: "The classic list we all know",
       path: "/todo",
       icon: (
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -104,7 +110,7 @@ export default function onboardingScreen2() {
     {
       label: "Calendar",
       id: "Calendar",
-      description: "Table calendar for time blocking + circular calendars.",
+      description: "Versatile, comes either as a weekly time-blocking calendar, or a monthly/yearly heatmap",
       path: "/calendar",
       icon: (
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -194,7 +200,7 @@ export default function onboardingScreen2() {
     {
       label: "Kanban Board",
       id: "Kanban",
-      description: "3-column Kanban boards.",
+      description: "Emphasizes a task's status, it's always in the core 3 status labels",
       path: "/kanban",
       icon: (
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -244,8 +250,67 @@ export default function onboardingScreen2() {
           />
         </svg>
       ),
-    }
-  ];
+    },
+    {
+    label: "Spreadsheets",
+    id: "Sheets",
+    description: "For power users, allows for direct customization by clicking into individual cells",
+    path: "/sheets",
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <rect
+          x="2.5"
+          y="2.5"
+          width="13"
+          height="13"
+          rx="1.5"
+          stroke="currentColor"
+          strokeWidth="1.5"
+        />
+        <line
+          x1="2.5"
+          y1="6"
+          x2="15.5"
+          y2="6"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <line
+          x1="2.5"
+          y1="10"
+          x2="15.5"
+          y2="10"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <line
+          x1="2.5"
+          y1="13"
+          x2="15.5"
+          y2="13"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <line
+          x1="7"
+          y1="2.5"
+          x2="7"
+          y2="15.5"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+        <line
+          x1="11"
+          y1="2.5"
+          x2="11"
+          y2="15.5"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+      </svg>
+    )
+  }
+];
 
   const handleUpdate = async (viewsToSave: string[]) => {
     setError('');
@@ -288,6 +353,7 @@ export default function onboardingScreen2() {
           display: flex;
           align-items: center;
           gap: 8px;
+          height: 100%;
         }
       `}</style>
       <h1 style={{ fontSize: "clamp(32px, 5.5vw, 76px)", textAlign: "center", fontWeight: "600", lineHeight: "1.1", margin: "24px 0 24px 0" }}>
@@ -300,15 +366,10 @@ export default function onboardingScreen2() {
             <div className="nav-item" onClick={() => toggleView(item.id)}>
               {item.icon}
               <span>{item.id}</span>
+              <span>{item.description}</span>
               <span>{selectedViews.includes(item.id) ? "✓" : ""}</span>
             </div>
           </button>
-        ))}
-      </div>
-
-      <div>
-        {NAV_ITEMS.map((item) => (
-          <p key={item.id} style={{ textAlign: "center" }}>{item.id} — {item.description}</p>
         ))}
       </div>
 

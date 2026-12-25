@@ -729,6 +729,7 @@ export function CalendarPageContent() {
             display: "grid",
             gridTemplateColumns: "80px repeat(7, minmax(120px, 1fr))",
             border: "1px solid #ddd",
+            opacity: "80%",
             overflowX: "auto",
             margin: "0 0 16px 6px",
           }}
@@ -737,6 +738,7 @@ export function CalendarPageContent() {
             style={{
               borderRight: "1px solid #ddd",
               borderBottom: "1px solid #ddd",
+              opacity: "80%",
               background: "#0B0E1A",
             }}
           />
