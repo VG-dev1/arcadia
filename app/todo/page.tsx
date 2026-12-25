@@ -177,7 +177,8 @@ export function ToDoPageContent() {
                   onClick={() => setEditingTask(task)}
                   style={{
                     padding: "16px",
-                    border: "1px solid #1a1a1a",
+                    border: "1px solid #fff",
+                    opacity: "80%",
                     borderRadius: "12px",
                     display: "flex",
                     alignItems: "flex-start",

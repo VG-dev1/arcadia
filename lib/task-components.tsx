@@ -635,10 +635,20 @@ export const TaskForm: React.FC<TaskFormProps> = ({
   const colorPickerRef = useRef<HTMLInputElement>(null);
 
   const handleSave = () => {
-    if (!name.trim()) return;
+    if (!name.trim()) {
+      alert("The task name is missing.")
+      return;
+    }
+    if (name.length > 20) {
+      alert("The task name is longer than 20 characters.");
+      return;
+    }
     const start = timeToMinutes(startTime);
     const end = timeToMinutes(endTime);
-    if (end <= start) return;
+    if (end <= start) {
+      alert("The end time must be greater than the start time; this also happens when a task is set to go overnight.");
+      return;
+    }
     const repeat: RepeatConfig | undefined = repeatEnabled
       ? { count: Math.max(1, repeatCount), unit: repeatUnit }
       : undefined;

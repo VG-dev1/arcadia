@@ -499,7 +499,7 @@ const ClockAppContent: React.FC = () => {
             height={clockSize}
             viewBox={`0 0 ${clockSize} ${clockSize}`}
             onClick={handleClockClick}
-            style={{ cursor: "default", flexShrink: 0, display: "block" }}
+            style={{ cursor: "default", flexShrink: 0, display: "block", overflow: "visible" }}
           >
             {Array.from({ length: 288 }).map((_, i) => {
               const mins = i * 5;
@@ -537,13 +537,34 @@ const ClockAppContent: React.FC = () => {
               const duration = task.end - task.start;
               const strokeLength = (duration / 1440) * circumference;
               const rotDeg = getRotation(task.start);
-              const startOffset = ((rotDeg + 90) / 360) * circumference;
-              const textOffset = startOffset + strokeLength / 2;
+
+              const midMinutes = (((task.start + duration / 2) % 1440) + 1440) % 1440;
+              const midRad = ((midMinutes / 1440) * 360) * (Math.PI / 180);
+              const sin = Math.sin(midRad);
+              const cos = Math.cos(midRad);
+              const scale = clockSize / 520;
+              const lineLen = scale * 26;
+              const startR = radius + arcWidth / 2;
+
+              const x1 = center + startR * sin;
+              const y1 = center - startR * cos;
+              const x2 = x1 + lineLen * sin;
+              const y2 = y1 - lineLen * cos;
+
+              const atSix = Math.abs(midMinutes - 360) < 1e-6;
+              const atEighteen = Math.abs(midMinutes - 1080) < 1e-6;
+              const goLeft = !atSix && !atEighteen && midMinutes > 720;
+              const x3 = atSix || atEighteen ? x2 : x2 + (goLeft ? -lineLen : lineLen);
+              const y3 = y2;
+              const textAnchor: "start" | "end" = goLeft || atEighteen ? "end" : "start";
+              const gap = scale * 4;
+              const textX = x3 + (textAnchor === "start" ? gap : -gap);
 
               return (
                 <g
                   key={task.id}
                   style={{ cursor: "pointer" }}
+                  onClick={() => setEditingTask(task)}
                 >
                   <circle
                     cx={center} cy={center} r={radius}
@@ -557,15 +578,25 @@ const ClockAppContent: React.FC = () => {
                     onMouseEnter={(e) => { e.currentTarget.style.strokeOpacity = "0.5"; }}
                     onMouseLeave={(e) => { e.currentTarget.style.strokeOpacity = "0.35"; }}
                   />
-                  <path
-                    id={`path-${task.id}`}
-                    d={`M ${center},${center - radius} a ${radius},${radius} 0 1,1 0,${2 * radius} a ${radius},${radius} 0 1,1 0,-${2 * radius}`}
+                  <polyline
+                    points={`${x1},${y1} ${x2},${y2} ${x3},${y3}`}
                     fill="none"
+                    stroke={task.color}
+                    strokeWidth={scale * 1.5}
+                    strokeLinejoin="round"
+                    strokeOpacity="0.85"
                   />
-                  <text fill={task.color} fontSize={`${(clockSize / 520) * 11}px`} fontWeight="600" opacity="0.9">
-                    <textPath href={`#path-${task.id}`} startOffset={textOffset} textAnchor="middle" dominantBaseline="central">
-                      {task.status.includes("completed") ? `${task.name} (completed)` : task.name}
-                    </textPath>
+                  <text
+                    x={textX}
+                    y={y3}
+                    fill={task.color}
+                    fontSize={`${scale * 11}px`}
+                    fontWeight="600"
+                    opacity="0.9"
+                    textAnchor={textAnchor}
+                    dominantBaseline="central"
+                  >
+                    {task.status.includes("completed") ? `${task.name} (completed)` : task.name}
                   </text>
                 </g>
               );

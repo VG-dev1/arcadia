@@ -218,56 +218,16 @@ export function InsightsPageContent() {
 
     const scheduledPercentage = Number(((grandTotalHours / hoursInMonth) * 100).toFixed(2));
 
-    let percentageMessage = "";
-    if (scheduledPercentage <= 0) {
-      percentageMessage = "You haven't scheduled anything this month. Go to the Dashboard and add your first task!";
-    } else if (scheduledPercentage <= 10) {
-      percentageMessage = "Great start — you've begun planning your month. Keep building momentum!";
-    } else if (scheduledPercentage <= 25) {
-      percentageMessage = "You're getting into rhythm. A solid foundation is forming for this month.";
-    } else if (scheduledPercentage <= 40) {
-      percentageMessage = "Nice progress — you're actively structuring your time now.";
-    } else if (scheduledPercentage <= 55) {
-      percentageMessage = "Halfway there. Your month is becoming well-organized and intentional.";
-    } else if (scheduledPercentage <= 70) {
-      percentageMessage = "Strong planning. You're taking real control of your time.";
-    } else if (scheduledPercentage <= 85) {
-      percentageMessage = "Excellent consistency — your schedule is highly structured.";
-    } else if (scheduledPercentage < 100) {
-      percentageMessage = "Almost fully planned. Just a few gaps left to optimize.";
-    } else {
-      percentageMessage = "Fully scheduled — outstanding discipline. Now focus on execution.";
-    }
-
-    let overTimeMessage = "";
-    if (grandTotalOverTime === 0) {
-      overTimeMessage = "Perfect month so far — you've stayed on schedule for every task.";
-    } else if (grandTotalOverTime <= 15) {
-      overTimeMessage = "Just a few minutes behind overall. You're staying very consistent.";
-    } else if (grandTotalOverTime <= 60) {
-      overTimeMessage = "A small amount of overtime has added up. There's room for a few quick wins.";
-    } else if (grandTotalOverTime <= 180) {
-      overTimeMessage = "You've spent noticeable extra time on tasks this month. Consider leaving a little more buffer in your schedule.";
-    } else if (grandTotalOverTime <= 360) {
-      overTimeMessage = "Overtime is becoming a pattern. Reviewing task durations could make your days feel less rushed.";
-    } else if (grandTotalOverTime <= 720) {
-      overTimeMessage = "You've accumulated many extra hours this month. Try prioritizing the most important tasks and reducing overcommitment.";
-    } else {
-      overTimeMessage = "This month has involved significant overtime. Take a step back and see whether your schedule is asking too much of you.";
-    }
-
     return {
       totalHours: grandTotalHours.toFixed(1),
       grandTotalOverTime,
       overTimeTasksCount,
-      overTimeMessage,
       slices: categorySlices,
       backgroundStyle,
       totalTasks: tasksCount,
       taskSlices: taskCountSlices,
       taskCountBackgroundStyle,
       scheduledPercentage,
-      percentageMessage,
       peakBlock,
       peakPercentage
     };
@@ -332,7 +292,7 @@ export function InsightsPageContent() {
           gap: "24px"
         }}>
           <div style={{
-            backgroundColor: "#111", border: "1px solid #fff", borderRadius: "12px",
+            border: "1px solid #fff", borderRadius: "12px",
             padding: "36px", width: "100%", height: "420px",
             display: "flex", flexDirection: "column",
             color: "white", fontFamily: "var(--font-geist-sans), sans-serif",
@@ -364,7 +324,7 @@ export function InsightsPageContent() {
           </div>
 
           <div style={{
-            backgroundColor: "#111", border: "1px solid #fff", borderRadius: "12px",
+            border: "1px solid #fff", borderRadius: "12px",
             padding: "36px", width: "100%", height: "420px",
             display: "flex", flexDirection: "column",
             color: "white", fontFamily: "var(--font-geist-sans), sans-serif",
@@ -396,29 +356,26 @@ export function InsightsPageContent() {
           </div>
 
           <div style={{
-            backgroundColor: "#111", border: "1px solid #fff", borderRadius: "12px",
+            border: "1px solid #fff", borderRadius: "12px",
             padding: "36px", width: "100%", height: "420px",
             display: "flex", flexDirection: "column",
             color: "white", fontFamily: "var(--font-geist-sans), sans-serif",
             overflow: "hidden", justifyContent: "center", alignItems: "center", gap: "20px",
             textAlign: "center"
           }}>
-            <h2 style={{ fontSize: "24px", margin: 0 }}>Total hours scheduled</h2>
+            <h2 style={{ fontSize: "24px", margin: 0 }}>Total hours scheduled versus total hours in this month</h2>
             <h2 style={{ fontSize: "56px", fontWeight: "bold", margin: 0, color: "#fff" }}>
               {metrics.totalHours}<span style={{ fontSize: "24px", color: "#666", fontWeight: "normal" }}> / {hoursInMonth}</span>
             </h2>
             <div style={{ padding: "0 10px" }}>
-              <p style={{ fontSize: "20px", fontWeight: "600", color: "#fff", margin: "0 0 8px 0" }}>
-                {metrics.scheduledPercentage}% Scheduled
-              </p>
-              <p style={{ fontSize: "14px", color: "#aaa", lineHeight: "1.5", margin: 0 }}>
-                {metrics.percentageMessage}
+              <p style={{ fontSize: "20px", color: "#fff", margin: "0 0 8px 0" }}>
+                which is <span style={{ fontWeight: "600" }}>{metrics.scheduledPercentage}%</span>
               </p>
             </div>
           </div>
 
           <div style={{
-            backgroundColor: "#111", border: "1px solid #fff", borderRadius: "12px",
+            border: "1px solid #fff", borderRadius: "12px",
             padding: "36px", width: "100%", height: "420px",
             display: "flex", flexDirection: "column",
             color: "white", fontFamily: "var(--font-geist-sans), sans-serif",
@@ -450,7 +407,7 @@ export function InsightsPageContent() {
           </div>
 
           <div style={{
-            backgroundColor: "#111", border: "1px solid #fff", borderRadius: "12px",
+            border: "1px solid #fff", borderRadius: "12px",
             padding: "36px", width: "100%", height: "420px",
             display: "flex", flexDirection: "column",
             color: "white", fontFamily: "var(--font-geist-sans), sans-serif",
@@ -461,11 +418,6 @@ export function InsightsPageContent() {
             <h2 style={{ fontSize: "56px", fontWeight: "bold", margin: 0, color: "#fff" }}>
               {metrics.grandTotalOverTime}
             </h2>
-            <div style={{ padding: "0 10px" }}>
-              <p style={{ fontSize: "14px", color: "#aaa", lineHeight: "1.5", margin: 0 }}>
-                {metrics.overTimeMessage}
-              </p>
-            </div>
           </div>
 
         </div>
