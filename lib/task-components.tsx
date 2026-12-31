@@ -674,13 +674,30 @@ export const TaskForm: React.FC<TaskFormProps> = ({
       </h2>
 
       <div style={{ marginBottom: "20px" }}>
-        <ModalLabel>Task name</ModalLabel>
+        <ModalLabel>Task name | <span style={{ color: 20 - name.length < 0 ? "#ef4444" : "#fff"}}>{20 - name.length}</span></ModalLabel>
         <ModalInput
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. Morning run 🏃"
           autoFocus
+          style ={{ 
+            borderColor:
+              !name || name.length > 20
+                ? "#ef4444"
+                : "#fff",
+            
+           }}
         />
+        {name.length == 0 && (
+          <p style={{ color: "#ef4444", marginTop: "8px" }}>
+            Please enter the task name.
+          </p>
+        )}
+        {name.length > 20 && (
+          <p style={{ color: "#ef4444", marginTop: "8px" }}>
+            The task name is too long.
+          </p>
+        )}
       </div>
 
       <div style={{ marginBottom: "20px" }}>
@@ -717,16 +734,24 @@ export const TaskForm: React.FC<TaskFormProps> = ({
           </option>
         </select>
       </div>
+      
+      <div style={{ marginBottom: "20px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
+          <div>
+            <ModalLabel>Start time</ModalLabel>
+            <ModalInput type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)}/>
+          </div>
+          <div>
+            <ModalLabel>End time</ModalLabel>
+            <ModalInput type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} style={{ borderColor: endTime <= startTime ? "#ef4444" : "#fff"}}/>
+          </div>
+        </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "20px" }}>
-        <div>
-          <ModalLabel>Start time</ModalLabel>
-          <ModalInput type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
-        </div>
-        <div>
-          <ModalLabel>End time</ModalLabel>
-          <ModalInput type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
-        </div>
+        {endTime <= startTime && (
+          <p style={{ color: "#ef4444", marginTop: "8px" }}>
+            The end time must not be less or equal to the start time.
+          </p>
+        )}
       </div>
 
       <div style={{ marginBottom: "28px" }}>
@@ -906,7 +931,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({
           </button>
           <button
             onClick={handleSave}
-            disabled={!name || !selectedCategoryId || !startTime || !endTime}
+            disabled={!name || name.length > 20 || !selectedCategoryId || !startTime || !endTime}
             style={{
               background: "white",
               border: "none",
@@ -914,7 +939,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({
               padding: "10px 22px",
               borderRadius: "6px",
               cursor:
-                !name || !selectedCategoryId || !startTime || !endTime
+                !name || name.length > 20 || !selectedCategoryId || !startTime || !endTime
                   ? "not-allowed"
                   : "pointer",
               fontSize: "13px",
@@ -922,7 +947,7 @@ export const TaskForm: React.FC<TaskFormProps> = ({
               fontFamily: "var(--font-geist-sans), sans-serif",
               letterSpacing: "0.5px",
               opacity:
-                !name || !selectedCategoryId || !startTime || !endTime
+                !name || name.length > 20 || !selectedCategoryId || !startTime || !endTime
                   ? 0.5
                   : 1,
             }}
