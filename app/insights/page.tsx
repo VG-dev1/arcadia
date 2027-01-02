@@ -420,6 +420,19 @@ export function InsightsPageContent() {
             </h2>
           </div>
 
+          <div style={{
+            border: "1px solid #fff", borderRadius: "12px",
+            padding: "36px", width: "100%", height: "420px",
+            display: "flex", flexDirection: "column",
+            color: "white", fontFamily: "var(--font-geist-sans), sans-serif",
+            overflow: "hidden", justifyContent: "center", alignItems: "center", gap: "20px",
+            textAlign: "center"
+          }}>
+            <h2 style={{ fontSize: "24px", margin: 0 }}>Total scheduled tasks</h2>
+            <h2 style={{ fontSize: "56px", fontWeight: "bold", margin: 0, color: "#fff" }}>
+              {metrics.totalTasks}
+            </h2>
+          </div>
         </div>
       </div>
     </div>

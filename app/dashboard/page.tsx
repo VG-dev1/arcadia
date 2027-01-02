@@ -391,8 +391,11 @@ const ClockAppContent: React.FC = () => {
 
   const isToday = dayOffset === 0;
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  const todayDate = new Date().toLocaleDateString('en-US');
   const handAngle = (currentMinutes / 1440) * 360;
+
+  const currentTask = isToday
+    ? tasks.find((task) => task.start <= currentMinutes && currentMinutes <= task.end)
+    : undefined;
 
   const handleClockClick = (e: React.MouseEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -425,10 +428,6 @@ const ClockAppContent: React.FC = () => {
     fontFamily: "var(--font-geist-sans), sans-serif",
     letterSpacing: "0.5px",
   };
-
-
-  const currentTime = (now.getHours() * 60) + now.getMinutes();
-  const currentTask = tasks.find((task) => {return task.start <= currentTime && currentTime <= task.end && task.repeatOrigin == todayDate});
 
   return (
     <div style={{
@@ -489,7 +488,7 @@ const ClockAppContent: React.FC = () => {
               <button className="button buttonSecondary" onClick={async () => { setShareError(''); if (!await checkExistingTemplate()) setShareLink(''); setShowShareModal(true); }}>Share</button>
             </div>
           </div>
-          <p style={{ border: "1px solid #fff", padding: "9px 15px", borderRadius: "6px" }}>{currentTask?.name ? `Current task: ${currentTask?.name}` : "All clear! Sit back and relax!"}</p>
+          <p style={{ border: "1px solid #fff", padding: "9px 15px", borderRadius: "6px", width: "2f" }}>{currentTask?.name ? `Current task: ${currentTask?.name}` : "All clear! Sit back and relax!"}</p>
           <div style={{ height: "1px", backgroundColor: "#1a1a1a", marginBottom: "32px" }} />   
         </div>
 

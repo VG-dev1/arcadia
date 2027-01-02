@@ -195,7 +195,7 @@ export default function Checklist() {
             }}
           >
             <div style={{ flex: 1 }}>
-              <h3 style={{ fontWeight: 700, fontSize: '18px', color: '#f4f4f5', margin: 0 }}>Quickstart</h3>
+              <h3 style={{ fontWeight: '700', fontSize: '18px', color: '#fff', margin: 0 }}>Quickstart</h3>
               <p style={{ fontSize: '12px', color: '#71717a', margin: '4px 0 0 0' }}>Complete these to master your workflow</p>
             </div>
             <button 
@@ -205,7 +205,7 @@ export default function Checklist() {
                 border: 'none',
                 cursor: 'pointer',
                 padding: '4px',
-                color: '#71717a',
+                color: '#fff',
                 fontSize: '14px'
               }}
             >

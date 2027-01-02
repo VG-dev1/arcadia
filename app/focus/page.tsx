@@ -141,18 +141,27 @@ export function FocusPageContent() {
     window.localStorage.setItem('focusSessionCompleted', 'true');
     return (
       <div style={{ color: 'white', padding: '100px', textAlign: 'center', fontFamily: "var(--font-geist-sans), sans-serif", backgroundColor: '#0B0F1A', minHeight: '100vh', width: '100%' }}>
-        <h1 style={{ letterSpacing: '2px', color: task.color }}>SESSION COMPLETE</h1>
-        <p style={{ opacity: 0.6 }}>The task is over. You deserve to rest :D.</p>
+        <div style={{ marginBottom: "24px" }}>
+          <h1 style={{ color: task.color, fontSize: '72px' }}>Session complete!</h1>
+          <p style={{ opacity: 0.6 }}>The task is over. You deserve to rest. :D</p>
+        </div>
         <button
+          style={{ 
+            background: "white",
+            border: "none",
+            color: "black",
+            padding: "10px 22px",
+            borderRadius: "6px",
+            cursor: "pointer",
+            fontSize: "13px",
+            fontWeight: "600",
+            fontFamily: "var(--font-geist-sans), sans-serif",
+            letterSpacing: "0.5px",
+           }}
           onClick={() => router.push('/')}
-          style={{
-            marginTop: '24px', background: 'none', border: '1px solid #fff',
-            color: '#fff', padding: '10px 20px', cursor: 'pointer',
-            fontFamily: 'var(--font-geist-sans), sans-serif',
-            borderRadius: '12px'
-          }}
+          className='btn-primary'
         >
-          RETURN TO CLOCK
+          Return to clock
         </button>
       </div>
     );
@@ -182,7 +191,7 @@ export function FocusPageContent() {
           Current session
         </p>
         <h1 style={{
-          fontSize: "48px", fontFamily: "var(--font-geist-sans), sans-serif", margin: "0 0 40px 0"
+          fontSize: "48px", fontFamily: "var(--font-geist-sans), sans-serif", fontWeight: "bold", margin: "0 0 40px 0"
         }}>
           {task.name}
         </h1>
@@ -217,7 +226,7 @@ export function FocusPageContent() {
               {formatTimeLeft(totalSecondsLeft)}
             </span>
             <span style={{ fontSize: '11px', opacity: 0.5, letterSpacing: '1px', marginTop: '4px' }}>
-              {Math.floor(progressPercent)}% COMPLETE
+              {Math.floor(progressPercent)}% complete
             </span>
           </div>
         </div>
